@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101a18">
+  <meta name="theme-color" content="#13201c">
   <title>Tathagata Sen — Software Engineer</title>
   <meta name="description" content="Tathagata Sen's engineering portfolio. Backend systems, machine learning, and scientific computing at BARC. Based in Mumbai, India.">
   <link rel="canonical" href="https://tathagatasen.vercel.app/">
@@ -43,7 +43,6 @@
               <img class="portrait-ink" src="photos/portrait-ink.webp" width="465" height="540" alt="" fetchpriority="high">
               <img class="ink-window" src="photos/portrait-cut.webp" width="465" height="540" alt="">
             </div>
-            <div class="register" aria-hidden="true"><i></i><i></i><i></i></div>
           </div>
           <figcaption class="mix-caption"><span class="kicker">Portrait / two-ink print</span>
             <label class="ink-control" hidden><span>Photo</span><input id="ink-mix" aria-label="Portrait ink mix" type="range" min="0" max="100" value="100" aria-valuetext="Full ink print"><span>Ink</span></label>
@@ -99,8 +98,11 @@
             </div>
             <div class="trace-controls" hidden><span class="trace-status" aria-live="polite"><b>1 / 3</b> <span>A registry sends a change.</span></span><button type="button" class="trace-next">Trace update <span aria-hidden="true">→</span></button></div>
             <div class="case-text"><div><h3 id="heading-sanchaarsetu">SanchaarSetu</h3><p>An address changes in one registry. How do the others catch up? SanchaarSetu maps fields across Karnataka’s registries and passes on the change, keeping an audit trail along the way.</p></div>
-              <aside><div class="case-metric">40+ systems linked</div><div class="case-metric">5 sec propagation</div><a class="underlink" href="https://github.com/TathagataSen06/SanchaarSetu">Repository <span class="arrow" aria-hidden="true"></span></a></aside>
-            </div><p class="tools-line">FastAPI · Kafka · Debezium · pgvector · Redis</p>
+              <aside><a class="underlink" href="https://github.com/TathagataSen06/SanchaarSetu">Repository <span class="arrow" aria-hidden="true"></span></a></aside>
+              <details class="project-specs"><summary>Technical details</summary>
+                <div class="case-metric">40+ systems linked</div><div class="case-metric">5 sec propagation</div><p class="tools-line">FastAPI · Kafka · Debezium · pgvector · Redis</p>
+              </details>
+            </div>
           </article>
           <article class="case-panel case-transfer" id="case-graphsentinel" aria-labelledby="heading-graphsentinel">
             <div class="case-art">
@@ -109,8 +111,11 @@
             </div>
             <div class="trace-controls" hidden><span class="trace-status" aria-live="polite"><b>1 / 3</b> <span>A transfer links two accounts.</span></span><button type="button" class="trace-next">Follow transfer <span aria-hidden="true">→</span></button></div>
             <div class="case-text"><div><h3 id="heading-graphsentinel">GraphSentinel</h3><p>A transfer can look ordinary on its own. GraphSentinel follows the money between accounts to surface circular transfers and multi-hop patterns. A temporal graph neural network scores the activity.</p></div>
-              <aside><div class="case-metric">0.89 GNN F1-score</div><div class="case-metric">94% fewer false positives</div><a class="underlink" href="https://github.com/TathagataSen06/graph-sentinel">Repository <span class="arrow" aria-hidden="true"></span></a></aside>
-            </div><p class="tools-line">Temporal GNN · Neo4j · Kafka · Flink</p>
+              <aside><a class="underlink" href="https://github.com/TathagataSen06/graph-sentinel">Repository <span class="arrow" aria-hidden="true"></span></a></aside>
+              <details class="project-specs"><summary>Technical details</summary>
+                <div class="case-metric">0.89 GNN F1-score</div><div class="case-metric">94% fewer false positives</div><p class="tools-line">Temporal GNN · Neo4j · Kafka · Flink</p>
+              </details>
+            </div>
           </article>
           <article class="case-panel case-market" id="case-digital-twin" aria-labelledby="heading-digital-twin">
             <div class="case-art">
@@ -119,28 +124,43 @@
             </div>
             <div class="trace-controls" hidden><span class="trace-status" aria-live="polite"><b>1 / 3</b> <span>Synthetic shoppers are grouped by behaviour.</span></span><button type="button" class="trace-next">Follow model <span aria-hidden="true">→</span></button></div>
             <div class="case-text"><div><h3 id="heading-digital-twin">Digital Twin Market</h3><p>A consumer product launch simulator built around 25,000 synthetic shoppers. It groups similar customers, predicts demand, and lets teams compare the outcomes of a launch.</p></div>
-              <aside><div class="case-metric">25,000 synthetic shoppers</div><div class="case-metric">Neural demand prediction</div><a class="underlink" href="https://github.com/TathagataSen06/digital-twin">Repository <span class="arrow" aria-hidden="true"></span></a></aside>
-            </div><p class="tools-line">TensorFlow.js · Llama 3.1 · Chart.js</p>
+              <aside><a class="underlink" href="https://github.com/TathagataSen06/digital-twin">Repository <span class="arrow" aria-hidden="true"></span></a></aside>
+              <details class="project-specs"><summary>Technical details</summary>
+                <div class="case-metric">25,000 synthetic shoppers</div><div class="case-metric">Neural demand prediction</div><p class="tools-line">TensorFlow.js · Llama 3.1 · Chart.js</p>
+              </details>
+            </div>
           </article>
           <article class="case-panel archive-panel" id="case-saviher" aria-labelledby="heading-saviher">
             <div class="case-art" style="--plate:#873d4c"><div class="case-illustration"><img src="art/safety.svg" alt="" loading="lazy"></div><a class="software-shot" href="saviher.png" aria-label="Open full-size SaviHer screenshot"><span class="windowbar" aria-hidden="true"><i></i><i></i><i></i></span><img src="saviher.png" alt="SaviHer application interface" loading="lazy"></a></div>
-            <div class="case-text"><div><h3 id="heading-saviher">SaviHer</h3><p>A Flutter safety app that captures a photo and alerts emergency contacts in under 2.5 seconds. Geofencing helps track boundary crossings. The project was incubated at Bhamashah Techno Hub.</p></div><aside><a class="underlink" href="https://github.com/TathagataSen06/saviher">Repository <span class="arrow" aria-hidden="true"></span></a></aside></div>
-            <p class="tools-line">Flutter · Dart · Firebase · GCP</p>
+            <div class="case-text"><div><h3 id="heading-saviher">SaviHer</h3><p>A Flutter safety app that captures a photo and alerts emergency contacts in under 2.5 seconds. Geofencing helps track boundary crossings. The project was incubated at Bhamashah Techno Hub.</p></div><aside><a class="underlink" href="https://github.com/TathagataSen06/saviher">Repository <span class="arrow" aria-hidden="true"></span></a></aside>
+              <details class="project-specs"><summary>Technical details</summary>
+                <p class="tools-line">Flutter · Dart · Firebase · GCP</p>
+              </details>
+            </div>
           </article>
           <article class="case-panel archive-panel" id="case-pulsechain" aria-labelledby="heading-pulsechain">
             <div class="case-art" style="--plate:#394a3a"><div class="case-illustration"><img src="art/supply.svg" alt="" loading="lazy"></div><a class="software-shot" href="ss-supplychain-1.png" aria-label="Open full-size PulseChain IQ screenshot"><span class="windowbar" aria-hidden="true"><i></i><i></i><i></i></span><img src="ss-supplychain-1.png" alt="PulseChain IQ application interface" loading="lazy"></a></div>
-            <div class="case-text"><div><h3 id="heading-pulsechain">PulseChain IQ</h3><p>A supply-chain control tower that flags supplier risk and ranks alternatives. It surfaced 687 active risks and $24.3M in revenue exposure from supplier, demand and shipment data.</p></div><aside><a class="underlink" href="https://github.com/TathagataSen06/supply-chain">Repository <span class="arrow" aria-hidden="true"></span></a></aside></div>
-            <p class="tools-line">React · Vite · Flask · Pandas · Groq · Recharts</p>
+            <div class="case-text"><div><h3 id="heading-pulsechain">PulseChain IQ</h3><p>A supply-chain control tower that flags supplier risk and ranks alternatives. It surfaced 687 active risks and $24.3M in revenue exposure from supplier, demand and shipment data.</p></div><aside><a class="underlink" href="https://github.com/TathagataSen06/supply-chain">Repository <span class="arrow" aria-hidden="true"></span></a></aside>
+              <details class="project-specs"><summary>Technical details</summary>
+                <p class="tools-line">React · Vite · Flask · Pandas · Groq · Recharts</p>
+              </details>
+            </div>
           </article>
           <article class="case-panel archive-panel" id="case-pricing" aria-labelledby="heading-pricing">
             <div class="case-art" style="--plate:#7e452a"><div class="case-illustration"><img src="art/pricing.svg" alt="" loading="lazy"></div><ol class="process-steps"><li>Catalogue text</li><li>Product image</li><li>Price estimate</li></ol></div>
-            <div class="case-text"><div><h3 id="heading-pricing">Price Prediction</h3><p>A pricing model for the ML Challenge 2025. It reads catalogue descriptions alongside product images and was evaluated on 75,000 held-out products using SMAPE.</p></div><aside><a class="underlink" href="https://github.com/TathagataSen06/price-prediction-ml">Repository <span class="arrow" aria-hidden="true"></span></a></aside></div>
-            <p class="tools-line">Python · scikit-learn · NLP · Computer vision</p>
+            <div class="case-text"><div><h3 id="heading-pricing">Price Prediction</h3><p>A pricing model for the ML Challenge 2025. It reads catalogue descriptions alongside product images and was evaluated on 75,000 held-out products using SMAPE.</p></div><aside><a class="underlink" href="https://github.com/TathagataSen06/price-prediction-ml">Repository <span class="arrow" aria-hidden="true"></span></a></aside>
+              <details class="project-specs"><summary>Technical details</summary>
+                <p class="tools-line">Python · scikit-learn · NLP · Computer vision</p>
+              </details>
+            </div>
           </article>
           <article class="case-panel archive-panel" id="case-rfp" aria-labelledby="heading-rfp">
             <div class="case-art" style="--plate:#305957"><div class="case-illustration"><img src="art/proposal.svg" alt="" loading="lazy"></div><ol class="process-steps"><li>Parse request</li><li>Match specifications</li><li>Price proposal</li></ol></div>
-            <div class="case-text"><div><h3 id="heading-rfp">RFP Automation</h3><p>Parallel agents read paint-industry procurement requests, match specifications against vendor catalogues and assemble a priced proposal. Response time fell from three hours to seven seconds, with 90% match accuracy.</p></div><aside><a class="underlink" href="https://github.com/TathagataSen06/RFP-Automated">Repository <span class="arrow" aria-hidden="true"></span></a></aside></div>
-            <p class="tools-line">React · PDF.js · Recharts · Semantic matching</p>
+            <div class="case-text"><div><h3 id="heading-rfp">RFP Automation</h3><p>Parallel agents read paint-industry procurement requests, match specifications against vendor catalogues and assemble a priced proposal. Response time fell from three hours to seven seconds, with 90% match accuracy.</p></div><aside><a class="underlink" href="https://github.com/TathagataSen06/RFP-Automated">Repository <span class="arrow" aria-hidden="true"></span></a></aside>
+              <details class="project-specs"><summary>Technical details</summary>
+                <p class="tools-line">React · PDF.js · Recharts · Semantic matching</p>
+              </details>
+            </div>
           </article>
         </div>
       </div>
@@ -183,18 +203,20 @@
         <h2 id="about-title">About <em>me.</em></h2>
         <p>I’m a final-year Computer Science student at BIT Mesra. I like the part of engineering where messy data becomes something someone can actually use.</p>
         <p>Outside of code, I play tennis and football. My anime favourites are One Piece, Attack on Titan, and Bleach.</p>
-        <p class="education"><strong>BIT Mesra</strong> B.Tech, Computer Science · 2023–2027<br>8.52 / 10 CGPA</p>
         <a class="underlink honours-shortcut" href="#recognition">Awards and research <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="toolbox">
-        <h3>Tools I work with</h3>
-        <dl>
-          <div><dt>Languages</dt><dd>Python, Java, C, JavaScript, Dart</dd></div>
-          <div><dt>Data &amp; ML</dt><dd>PostgreSQL, MySQL, Redis, Kafka, TensorFlow, Hugging Face</dd></div>
-          <div><dt>Application</dt><dd>FastAPI, React, Flutter, Tailwind CSS</dd></div>
-          <div><dt>Infrastructure</dt><dd>Docker, GCP, Firebase, Git, GitHub</dd></div>
-        </dl>
-        <p class="foundations">My CS coursework covers data structures, algorithms, OOP, databases, operating systems, networks, and distributed system design.</p>
+      <div class="academic-notes">
+        <p class="education"><strong>BIT Mesra</strong> B.Tech, Computer Science · 2023–2027<br>8.52 / 10 CGPA</p>
+        <details class="toolbox">
+          <summary>Tools &amp; coursework</summary>
+          <dl>
+            <div><dt>Languages</dt><dd>Python, Java, C, JavaScript, Dart</dd></div>
+            <div><dt>Data &amp; ML</dt><dd>PostgreSQL, MySQL, Redis, Kafka, TensorFlow, Hugging Face</dd></div>
+            <div><dt>Application</dt><dd>FastAPI, React, Flutter, Tailwind CSS</dd></div>
+            <div><dt>Infrastructure</dt><dd>Docker, GCP, Firebase, Git, GitHub</dd></div>
+          </dl>
+          <p class="foundations">My CS coursework covers data structures, algorithms, OOP, databases, operating systems, networks, and distributed system design.</p>
+        </details>
       </div>
     </section>
 
