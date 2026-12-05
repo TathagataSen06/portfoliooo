@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f3ea">
+  <meta name="theme-color" content="#121816">
   <title>Tathagata Sen — Software Engineer</title>
   <meta name="description" content="Tathagata Sen's engineering portfolio. Backend systems, machine learning, and scientific computing at BARC. Based in Mumbai, India.">
   <link rel="canonical" href="https://tathagatasen.vercel.app/">
@@ -13,172 +13,169 @@
   <meta property="og:description" content="Selected projects, photographs, and engineering work from Mumbai.">
   <meta property="og:image" content="https://tathagatasen.vercel.app/portrait.png">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%23782837'/%3E%3Ctext x='30' y='46' text-anchor='middle' fill='%23faf5e9' font-size='45' font-style='italic' font-family='Georgia,serif'%3Ets%3C/text%3E%3C/svg%3E">
-  <link rel="preload" href="./fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%23121816'/%3E%3Ctext x='30' y='46' text-anchor='middle' fill='%23ff7749' font-size='45' font-style='italic' font-family='Georgia,serif'%3Ets%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="./fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./portfolio.css">
+  <script defer src="./portfolio.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="masthead" id="top">
     <div class="page masthead-inner">
-      <a class="identity" href="#top" aria-label="Tathagata Sen, home">
-        <span class="monogram" aria-hidden="true">ts.</span>
-        <span>Tathagata Sen</span>
-      </a>
-      <nav aria-label="Main navigation">
-        <a href="#work">Work</a>
-        <a href="#experience">Experience</a>
-        <a href="#about">About</a>
-        <a class="honours-nav" href="#recognition">Honours</a>
-        <a class="contact-nav" href="#contact">Contact <span class="arrow arrow-down" aria-hidden="true"></span></a>
-      </nav>
+      <a class="identity" href="#top" aria-label="Tathagata Sen, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Tathagata Sen</a>
+      <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a class="contact-nav" href="#contact">Get in touch <span class="arrow" aria-hidden="true"></span></a></nav>
     </div>
   </header>
-
   <main id="main">
-    <section class="page introduction" aria-labelledby="name">
-      <div class="intro-copy">
-        <p class="eyebrow location"><span class="locator" aria-hidden="true"></span>Mumbai, India</p>
-        <h1 id="name">Tathagata <br><em>Sen.</em></h1>
-        <p class="intro-lede">I’m a software engineer. I’ve written Python pipelines for 40 million detector readings at BARC and built tools to keep public records in sync.</p>
-        <div class="intro-links">
-          <a class="button" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
-          <a class="underlink" href="https://github.com/TathagataSen06">GitHub <span class="arrow" aria-hidden="true"></span></a>
+    <section class="cover" aria-labelledby="name">
+      <div class="page cover-grid">
+        <div class="intro-copy">
+          <p class="kicker role"><b aria-hidden="true"></b>Software engineer <span>/</span> Mumbai, IN</p>
+          <h1 id="name">Tathagata <span>Sen<i>.</i></span></h1>
+          <p class="intro-lede">I build software for messy data. At BARC, that meant processing 40 million detector readings. With SanchaarSetu, it means keeping public records in sync.</p>
+          <div class="intro-links"><a class="button" href="#work">Explore my work <span class="down" aria-hidden="true">↓</span></a><a class="underlink" href="https://github.com/TathagataSen06">GitHub <span class="arrow" aria-hidden="true"></span></a></div>
         </div>
+        <figure class="press">
+          <div class="art-board">
+            <img class="orbit" src="art/orbit.svg" width="600" height="510" alt="">
+            <div class="portrait">
+              <img class="portrait-natural" src="photos/portrait-cut.webp" width="465" height="540" alt="Tathagata Sen, isolated from his photograph by the water">
+              <img class="portrait-ink" src="photos/portrait-ink.webp" width="465" height="540" alt="" fetchpriority="high">
+              <img class="ink-window" src="photos/portrait-cut.webp" width="465" height="540" alt="">
+            </div>
+            <div class="register" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <figcaption class="mix-caption"><span class="kicker">Portrait / two-ink print</span>
+            <label class="ink-control" hidden><span>Photo</span><input id="ink-mix" aria-label="Portrait ink mix" type="range" min="0" max="100" value="100" aria-valuetext="Full ink print"><span>Ink</span></label>
+          </figcaption>
+        </figure>
       </div>
-
-      <fieldset class="album">
-        <legend class="visually-hidden">Choose a photograph</legend>
-        <input class="visually-hidden photo-choice" type="radio" name="photograph" id="photo-one" checked>
-        <input class="visually-hidden photo-choice" type="radio" name="photograph" id="photo-two">
-        <input class="visually-hidden photo-choice" type="radio" name="photograph" id="photo-three">
-        <div class="photo-mount">
-          <figure class="print print-one">
-            <img src="photos/portrait-print.webp" width="620" height="620" alt="Tathagata by the water at night" fetchpriority="high">
-            <figcaption><i>By the water</i><span>01 / 03</span></figcaption>
-          </figure>
-          <figure class="print print-two">
-            <img src="photos/hackathon.webp" width="1200" height="686" alt="The SanchaarSetu team accepting the AI for Bharat hackathon award">
-            <figcaption><i>Hackathon day</i><span>02 / 03</span></figcaption>
-          </figure>
-          <figure class="print print-three">
-            <img src="lecture-hall.webp" width="736" height="981" alt="An open laptop in a university lecture hall">
-            <figcaption><i>Between lectures</i><span>03 / 03</span></figcaption>
-          </figure>
-        </div>
-        <div class="filmstrip">
-          <label for="photo-one">
-            <img src="photos/portrait-print.webp" alt=""><span class="visually-hidden">By the water, photo 1 of 3</span>
-          </label>
-          <label for="photo-two">
-            <img src="photos/hackathon.webp" alt=""><span class="visually-hidden">Hackathon day, photo 2 of 3</span>
-          </label>
-          <label for="photo-three">
-            <img src="lecture-hall.webp" alt=""><span class="visually-hidden">Between lectures, photo 3 of 3</span>
-          </label>
-        </div>
-      </fieldset>
     </section>
-
-    <section class="page work section" id="work" aria-labelledby="work-title">
-      <div class="section-heading">
-        <h2 id="work-title">Selected <em>work.</em></h2>
-        <a class="underlink" href="https://github.com/TathagataSen06?tab=repositories">All repositories <span class="arrow" aria-hidden="true"></span></a>
-      </div>
-
-      <article class="feature">
-        <a class="dashboard-plate" href="sanchaarsetu-dashboard.png" aria-label="Open the full-size SanchaarSetu dashboard">
-          <span class="plate-legend" aria-hidden="true">SanchaarSetu <span>/</span> Operator dashboard</span>
-          <img src="sanchaarsetu-dashboard.png" width="1258" height="717" alt="SanchaarSetu dashboard showing connected systems, pending events and linked records" loading="lazy">
-          <span class="enlarge" aria-hidden="true">⤢</span>
-        </a>
-        <div class="feature-copy">
-          <p class="eyebrow">Public infrastructure</p>
-          <h3>SanchaarSetu</h3>
-          <p>When a public record changes in one department, how does the next department find out? SanchaarSetu maps fields across Karnataka’s registries and passes updates between them, with an audit trail for each change.</p>
-          <div class="feature-stats">
-            <div><strong>40+</strong><span>systems linked</span></div>
-            <div><strong>5 sec</strong><span>update propagation</span></div>
+    <section class="work section page" id="work" aria-labelledby="work-title">
+      <div class="section-heading"><h2 id="work-title">Selected <em>work.</em></h2><a class="underlink" href="https://github.com/TathagataSen06?tab=repositories">All repositories <span class="arrow" aria-hidden="true"></span></a></div>
+      <div class="case-browser">
+        <div class="shelf-set">
+          <div class="case-index" aria-label="Project archive">
+            <a class="case-select" href="#case-saviher" id="tab-saviher" aria-label="SaviHer, Mobile safety" style="--box:#873d4c;--label:#ffdbcb">
+              <span class="case-spine" aria-hidden="true"><b>01</b><strong>SaviHer</strong><i></i></span>
+              <span class="case-front" aria-hidden="true"><small>Mobile safety</small><strong>SaviHer</strong><img src="art/safety.svg" alt=""><span class="cover-code">01 / 07</span></span>
+            </a>
+            <a class="case-select" href="#case-pulsechain" id="tab-pulsechain" aria-label="PulseChain IQ, Supply chain" style="--box:#394a3a;--label:#f3dda9">
+              <span class="case-spine" aria-hidden="true"><b>02</b><strong>PulseChain IQ</strong><i></i></span>
+              <span class="case-front" aria-hidden="true"><small>Supply chain</small><strong>PulseChain IQ</strong><img src="art/supply.svg" alt=""><span class="cover-code">02 / 07</span></span>
+            </a>
+            <a class="case-select" href="#case-graphsentinel" id="tab-graphsentinel" aria-label="GraphSentinel, Transaction graphs" style="--box:#463d5b;--label:#e6dcfc">
+              <span class="case-spine" aria-hidden="true"><b>03</b><strong>GraphSentinel</strong><i></i></span>
+              <span class="case-front" aria-hidden="true"><small>Transaction graphs</small><strong>Graph<wbr>Sentinel</strong><img src="art/transfer.svg" alt=""><span class="cover-code">03 / 07</span></span>
+            </a>
+            <a class="case-select" href="#case-sanchaarsetu" id="tab-sanchaarsetu" aria-label="SanchaarSetu, Public infrastructure" style="--box:#245466;--label:#e8e8c9">
+              <span class="case-spine" aria-hidden="true"><b>04</b><strong>SanchaarSetu</strong><i></i></span>
+              <span class="case-front" aria-hidden="true"><small>Public infrastructure</small><strong>Sanchaar<wbr>Setu</strong><img src="art/registry.svg" alt=""><span class="cover-code">04 / 07</span></span>
+            </a>
+            <a class="case-select" href="#case-digital-twin" id="tab-digital-twin" aria-label="Digital Twin Market, Market simulation" style="--box:#3a5847;--label:#e2efcf">
+              <span class="case-spine" aria-hidden="true"><b>05</b><strong>Digital Twin Market</strong><i></i></span>
+              <span class="case-front" aria-hidden="true"><small>Market simulation</small><strong>Digital Twin Market</strong><img src="art/market.svg" alt=""><span class="cover-code">05 / 07</span></span>
+            </a>
+            <a class="case-select" href="#case-pricing" id="tab-pricing" aria-label="Price Prediction, Multimodal ML" style="--box:#7e452a;--label:#ffe3b2">
+              <span class="case-spine" aria-hidden="true"><b>06</b><strong>Price Prediction</strong><i></i></span>
+              <span class="case-front" aria-hidden="true"><small>Multimodal ML</small><strong>Price Prediction</strong><img src="art/pricing.svg" alt=""><span class="cover-code">06 / 07</span></span>
+            </a>
+            <a class="case-select" href="#case-rfp" id="tab-rfp" aria-label="RFP Automation, Sales automation" style="--box:#305957;--label:#e6efd8">
+              <span class="case-spine" aria-hidden="true"><b>07</b><strong>RFP Automation</strong><i></i></span>
+              <span class="case-front" aria-hidden="true"><small>Sales automation</small><strong>RFP Automation</strong><img src="art/proposal.svg" alt=""><span class="cover-code">07 / 07</span></span>
+            </a>
           </div>
-          <p class="tools-line">FastAPI · Kafka · Debezium · pgvector · Redis</p>
-          <a class="underlink" href="https://github.com/TathagataSen06/SanchaarSetu">View repository <span class="arrow" aria-hidden="true"></span></a>
+          <div class="shelf-controls" hidden><button type="button" class="previous-case" aria-label="Previous project">←</button><span class="shelf-status" aria-live="polite"></span><button type="button" class="next-case" aria-label="Next project">→</button></div>
         </div>
-      </article>
-
-      <div class="project-pair">
-        <article class="project">
-          <a class="project-image graph-image" href="graph-sentinel-dashboard.png" aria-label="Open the full-size GraphSentinel dashboard"><img src="graph-sentinel-dashboard.png" loading="lazy" alt="GraphSentinel dashboard with transaction alerts and client performance charts"></a>
-          <div class="project-body">
-            <p class="eyebrow">Graph ML / Fraud detection</p>
-            <h3><a href="https://github.com/TathagataSen06/graph-sentinel">GraphSentinel <span class="arrow" aria-hidden="true"></span></a></h3>
-            <p>Traces transactions across bank accounts to flag patterns that rules can miss, including circular transfers. A temporal graph neural network scored 0.89 F1, with 94% fewer false positives.</p>
-            <p class="tools-line">Temporal GNN · Neo4j · Kafka · Flink</p>
-          </div>
-        </article>
-        <article class="project">
-          <a class="project-image twin-image" href="digital-twin-market.png" aria-label="Open the full-size Digital Twin Market dashboard"><img src="digital-twin-market.png" loading="lazy" alt="Digital Twin Market economic dashboard showing costs, projected sales and response rates"></a>
-          <div class="project-body">
-            <p class="eyebrow">Machine learning / Simulation</p>
-            <h3><a href="https://github.com/TathagataSen06/digital-twin">Digital Twin Market <span class="arrow" aria-hidden="true"></span></a></h3>
-            <p>A simulator for consumer product launches. It models 25,000 synthetic shoppers to estimate demand, group customers by behaviour, and compare lifetime value.</p>
-            <p class="tools-line">TensorFlow.js · Llama 3.1 · Chart.js</p>
-          </div>
-        </article>
-      </div>
-
-      <h3 class="archive-heading">More projects</h3>
-      <div class="project-list">
-        <details>
-          <summary><span>SaviHer</span><small>Mobile safety</small><span class="toggle" aria-hidden="true"></span></summary>
-          <div class="project-detail">
-            <a class="detail-image" href="saviher.png" aria-label="Open the SaviHer app screenshots"><img src="saviher.png" alt="SaviHer SOS, geofencing and contact screens" loading="lazy"></a>
-            <div><p>A Flutter safety app that captures a photo and alerts emergency contacts in under 2.5 seconds. Geofencing helps track boundary crossings. The project was incubated at Bhamashah Techno Hub.</p>
-              <p class="tools-line">Flutter · Dart · Firebase · GCP</p>
-              <a class="underlink" href="https://github.com/TathagataSen06/saviher">View SaviHer <span class="arrow" aria-hidden="true"></span></a></div>
-          </div>
-        </details>
-        <details>
-          <summary><span>PulseChain IQ</span><small>Supply chain</small><span class="toggle" aria-hidden="true"></span></summary>
-          <div class="project-detail">
-            <a class="detail-image" href="ss-supplychain-1.png" aria-label="Open the PulseChain IQ dashboard"><img src="ss-supplychain-1.png" alt="PulseChain IQ supplier risk dashboard" loading="lazy"></a>
-            <div><p>A supply-chain control tower that flags supplier risk and ranks alternatives. It surfaced 687 active risks and $24.3M in revenue exposure from supplier, demand and shipment data.</p>
-              <p class="tools-line">React · Vite · Flask · Pandas · Groq · Recharts</p>
-              <a class="underlink" href="https://github.com/TathagataSen06/supply-chain">View PulseChain IQ <span class="arrow" aria-hidden="true"></span></a></div>
-          </div>
-        </details>
-        <details>
-          <summary><span>Price Prediction</span><small>Multimodal ML</small><span class="toggle" aria-hidden="true"></span></summary>
-          <div class="project-detail text-detail">
-            <p>A pricing model for the ML Challenge 2025. It reads catalogue descriptions alongside product images and was evaluated on 75,000 held-out products using SMAPE.</p>
+        <div class="case-panels">
+          <article class="case-panel case-registry" id="case-sanchaarsetu" aria-labelledby="heading-sanchaarsetu">
+            <div class="case-art">
+              <div class="case-illustration"><img src="art/registry.svg" alt="" loading="lazy"><svg class="diagram-marks" viewBox="0 0 360 250" aria-hidden="true"><g class="trace-point" data-caption="A registry sends a change." transform="translate(85 69)" data-active><circle r="9.5" fill="#15221e" stroke="#ffe6a1" stroke-width="2"/><circle r="3.3" fill="#ffaf65"/></g><g class="trace-point" data-caption="A field mapping translates the record." transform="translate(165 111)"><circle r="9.5" fill="#15221e" stroke="#ffe6a1" stroke-width="2"/><circle r="3.3" fill="#ffaf65"/></g><g class="trace-point" data-caption="The update is routed and logged." transform="translate(286 104)"><circle r="9.5" fill="#15221e" stroke="#ffe6a1" stroke-width="2"/><circle r="3.3" fill="#ffaf65"/></g></svg><span>Registry mapping</span></div>
+              <a class="software-shot" href="sanchaarsetu-dashboard.png" aria-label="Open full-size SanchaarSetu dashboard"><span class="windowbar" aria-hidden="true"><i></i><i></i><i></i></span><img src="sanchaarsetu-dashboard.png" alt="Government registry operator dashboard" loading="lazy"><span class="zoom-corner" aria-hidden="true">＋</span></a>
+            </div>
+            <div class="trace-controls" hidden><span class="trace-status" aria-live="polite"><b>1 / 3</b> <span>A registry sends a change.</span></span><button type="button" class="trace-next">Trace update <span aria-hidden="true">→</span></button></div>
+            <div class="case-text"><div><h3 id="heading-sanchaarsetu">SanchaarSetu</h3><p>An address changes in one registry. How do the others catch up? SanchaarSetu maps fields across Karnataka’s registries and passes on the change, keeping an audit trail along the way.</p></div>
+              <aside><div class="case-metric">40+ systems linked</div><div class="case-metric">5 sec propagation</div><a class="underlink" href="https://github.com/TathagataSen06/SanchaarSetu">Repository <span class="arrow" aria-hidden="true"></span></a></aside>
+            </div><p class="tools-line">FastAPI · Kafka · Debezium · pgvector · Redis</p>
+          </article>
+          <article class="case-panel case-transfer" id="case-graphsentinel" aria-labelledby="heading-graphsentinel">
+            <div class="case-art">
+              <div class="case-illustration"><img src="art/transfer.svg" alt="" loading="lazy"><svg class="diagram-marks" viewBox="0 0 360 250" aria-hidden="true"><g class="trace-point" data-caption="A transfer links two accounts." transform="translate(87 111)" data-active><circle r="9.5" fill="#15221e" stroke="#ffe6a1" stroke-width="2"/><circle r="3.3" fill="#ffaf65"/></g><g class="trace-point" data-caption="Further hops connect the transaction path." transform="translate(195 132)"><circle r="9.5" fill="#15221e" stroke="#ffe6a1" stroke-width="2"/><circle r="3.3" fill="#ffaf65"/></g><g class="trace-point" data-caption="The path returns to an earlier account." transform="translate(116 149)"><circle r="9.5" fill="#15221e" stroke="#ffe6a1" stroke-width="2"/><circle r="3.3" fill="#ffaf65"/></g></svg><span>Circular transfers</span></div>
+              <a class="software-shot" href="graph-sentinel-dashboard.png" aria-label="Open full-size GraphSentinel dashboard"><span class="windowbar" aria-hidden="true"><i></i><i></i><i></i></span><img src="graph-sentinel-dashboard.png" alt="GraphSentinel federated learning dashboard" loading="lazy"><span class="zoom-corner" aria-hidden="true">＋</span></a>
+            </div>
+            <div class="trace-controls" hidden><span class="trace-status" aria-live="polite"><b>1 / 3</b> <span>A transfer links two accounts.</span></span><button type="button" class="trace-next">Follow transfer <span aria-hidden="true">→</span></button></div>
+            <div class="case-text"><div><h3 id="heading-graphsentinel">GraphSentinel</h3><p>A transfer can look ordinary on its own. GraphSentinel follows the money between accounts to surface circular transfers and multi-hop patterns. A temporal graph neural network scores the activity.</p></div>
+              <aside><div class="case-metric">0.89 GNN F1-score</div><div class="case-metric">94% fewer false positives</div><a class="underlink" href="https://github.com/TathagataSen06/graph-sentinel">Repository <span class="arrow" aria-hidden="true"></span></a></aside>
+            </div><p class="tools-line">Temporal GNN · Neo4j · Kafka · Flink</p>
+          </article>
+          <article class="case-panel case-market" id="case-digital-twin" aria-labelledby="heading-digital-twin">
+            <div class="case-art">
+              <div class="case-illustration"><img src="art/market.svg" alt="" loading="lazy"><svg class="diagram-marks" viewBox="0 0 360 250" aria-hidden="true"><g class="trace-point" data-caption="Synthetic shoppers are grouped by behaviour." transform="translate(49 171)" data-active><circle r="9.5" fill="#15221e" stroke="#ffe6a1" stroke-width="2"/><circle r="3.3" fill="#ffaf65"/></g><g class="trace-point" data-caption="The model estimates demand by segment." transform="translate(143 143)"><circle r="9.5" fill="#15221e" stroke="#ffe6a1" stroke-width="2"/><circle r="3.3" fill="#ffaf65"/></g><g class="trace-point" data-caption="The simulator compares launch outcomes." transform="translate(220 110)"><circle r="9.5" fill="#15221e" stroke="#ffe6a1" stroke-width="2"/><circle r="3.3" fill="#ffaf65"/></g></svg><span>Demand scenarios</span></div>
+              <a class="software-shot" href="digital-twin-market.png" aria-label="Open full-size Digital Twin Market dashboard"><span class="windowbar" aria-hidden="true"><i></i><i></i><i></i></span><img src="digital-twin-market.png" alt="Digital Twin Market economic dashboard" loading="lazy"><span class="zoom-corner" aria-hidden="true">＋</span></a>
+            </div>
+            <div class="trace-controls" hidden><span class="trace-status" aria-live="polite"><b>1 / 3</b> <span>Synthetic shoppers are grouped by behaviour.</span></span><button type="button" class="trace-next">Follow model <span aria-hidden="true">→</span></button></div>
+            <div class="case-text"><div><h3 id="heading-digital-twin">Digital Twin Market</h3><p>A consumer product launch simulator built around 25,000 synthetic shoppers. It groups similar customers, predicts demand, and lets teams compare the outcomes of a launch.</p></div>
+              <aside><div class="case-metric">25,000 synthetic shoppers</div><div class="case-metric">Neural demand prediction</div><a class="underlink" href="https://github.com/TathagataSen06/digital-twin">Repository <span class="arrow" aria-hidden="true"></span></a></aside>
+            </div><p class="tools-line">TensorFlow.js · Llama 3.1 · Chart.js</p>
+          </article>
+          <article class="case-panel archive-panel" id="case-saviher" aria-labelledby="heading-saviher">
+            <div class="case-art" style="--plate:#873d4c"><div class="case-illustration"><img src="art/safety.svg" alt="" loading="lazy"></div><a class="software-shot" href="saviher.png" aria-label="Open full-size SaviHer screenshot"><span class="windowbar" aria-hidden="true"><i></i><i></i><i></i></span><img src="saviher.png" alt="SaviHer application interface" loading="lazy"></a></div>
+            <div class="case-text"><div><h3 id="heading-saviher">SaviHer</h3><p>A Flutter safety app that captures a photo and alerts emergency contacts in under 2.5 seconds. Geofencing helps track boundary crossings. The project was incubated at Bhamashah Techno Hub.</p></div><aside><a class="underlink" href="https://github.com/TathagataSen06/saviher">Repository <span class="arrow" aria-hidden="true"></span></a></aside></div>
+            <p class="tools-line">Flutter · Dart · Firebase · GCP</p>
+          </article>
+          <article class="case-panel archive-panel" id="case-pulsechain" aria-labelledby="heading-pulsechain">
+            <div class="case-art" style="--plate:#394a3a"><div class="case-illustration"><img src="art/supply.svg" alt="" loading="lazy"></div><a class="software-shot" href="ss-supplychain-1.png" aria-label="Open full-size PulseChain IQ screenshot"><span class="windowbar" aria-hidden="true"><i></i><i></i><i></i></span><img src="ss-supplychain-1.png" alt="PulseChain IQ application interface" loading="lazy"></a></div>
+            <div class="case-text"><div><h3 id="heading-pulsechain">PulseChain IQ</h3><p>A supply-chain control tower that flags supplier risk and ranks alternatives. It surfaced 687 active risks and $24.3M in revenue exposure from supplier, demand and shipment data.</p></div><aside><a class="underlink" href="https://github.com/TathagataSen06/supply-chain">Repository <span class="arrow" aria-hidden="true"></span></a></aside></div>
+            <p class="tools-line">React · Vite · Flask · Pandas · Groq · Recharts</p>
+          </article>
+          <article class="case-panel archive-panel" id="case-pricing" aria-labelledby="heading-pricing">
+            <div class="case-art" style="--plate:#7e452a"><div class="case-illustration"><img src="art/pricing.svg" alt="" loading="lazy"></div><ol class="process-steps"><li>Catalogue text</li><li>Product image</li><li>Price estimate</li></ol></div>
+            <div class="case-text"><div><h3 id="heading-pricing">Price Prediction</h3><p>A pricing model for the ML Challenge 2025. It reads catalogue descriptions alongside product images and was evaluated on 75,000 held-out products using SMAPE.</p></div><aside><a class="underlink" href="https://github.com/TathagataSen06/price-prediction-ml">Repository <span class="arrow" aria-hidden="true"></span></a></aside></div>
             <p class="tools-line">Python · scikit-learn · NLP · Computer vision</p>
-            <a class="underlink" href="https://github.com/TathagataSen06/price-prediction-ml">View Price Prediction <span class="arrow" aria-hidden="true"></span></a>
-          </div>
-        </details>
-        <details>
-          <summary><span>RFP Automation</span><small>Sales automation</small><span class="toggle" aria-hidden="true"></span></summary>
-          <div class="project-detail text-detail">
-            <p>Parallel agents read paint-industry procurement requests, match specifications against vendor catalogues and assemble a priced proposal. Response time fell from three hours to seven seconds, with 90% match accuracy.</p>
+          </article>
+          <article class="case-panel archive-panel" id="case-rfp" aria-labelledby="heading-rfp">
+            <div class="case-art" style="--plate:#305957"><div class="case-illustration"><img src="art/proposal.svg" alt="" loading="lazy"></div><ol class="process-steps"><li>Parse request</li><li>Match specifications</li><li>Price proposal</li></ol></div>
+            <div class="case-text"><div><h3 id="heading-rfp">RFP Automation</h3><p>Parallel agents read paint-industry procurement requests, match specifications against vendor catalogues and assemble a priced proposal. Response time fell from three hours to seven seconds, with 90% match accuracy.</p></div><aside><a class="underlink" href="https://github.com/TathagataSen06/RFP-Automated">Repository <span class="arrow" aria-hidden="true"></span></a></aside></div>
             <p class="tools-line">React · PDF.js · Recharts · Semantic matching</p>
-            <a class="underlink" href="https://github.com/TathagataSen06/RFP-Automated">View RFP Automation <span class="arrow" aria-hidden="true"></span></a>
-          </div>
-        </details>
+          </article>
+        </div>
       </div>
     </section>
 
     <section class="experience section" id="experience" aria-labelledby="exp-title">
-      <div class="page experience-layout">
-        <div class="experience-intro">
-          <p class="eyebrow">Experience</p>
-          <h2 id="exp-title">Bhabha Atomic<br>Research <em>Centre.</em></h2>
-          <p class="exp-role">Software Development Engineer Intern</p>
-          <p class="exp-date">May–July 2026 · Mumbai</p>
-        </div>
-        <div class="lab-notes">
+      <div class="page"><p class="kicker chapter">Experience</p><div class="experience-layout">
+        <div class="experience-intro"><h2 id="exp-title">Inside <em>BARC.</em></h2><h3>Bhabha Atomic Research Centre</h3><p>Software Development Engineer Intern</p><p class="exp-date">May–July 2026 · Mumbai</p></div>
+        <figure class="spectrum">
+            <figcaption class="scope-title"><span>Illustrative detector spectrum</span><span class="scope-read" id="peak-readout">3 of 5 peaks</span></figcaption>
+            <svg viewBox="0 0 444 141" role="img" aria-label="Example spectrum with five peaks and a detection threshold">
+              <image href="art/spectrum.svg" width="444" height="141"/>
+              <g><circle class="peak" data-level="32" cx="77" cy="86.7" r="3.8" fill="#63857b"/><circle class="peak" data-level="65" cx="143" cy="54.1" r="3.8" fill="#faca77"/><circle class="peak" data-level="41" cx="220" cy="78.4" r="3.8" fill="#63857b"/><circle class="peak" data-level="83" cx="302" cy="35.6" r="3.8" fill="#faca77"/><circle class="peak" data-level="52" cx="379" cy="66.5" r="3.8" fill="#faca77"/></g><path id="threshold-line" d="M7 69H438" stroke="#ffa36a" stroke-width="1.1" stroke-dasharray="4 4"/>
+              <g fill="#b6c4b6" font-family="monospace" font-size="7.3"><text x="10" y="136">0</text><text x="434" y="136" text-anchor="end">Sample bins →</text></g>
+            </svg>
+            <div class="scope-control" hidden><label for="threshold">Detection threshold</label><input type="range" min="10" max="90" value="50" id="threshold"><output for="threshold" id="threshold-value">50%</output></div>
+          </figure>
+      </div>
+      <div class="lab-notes">
           <div><strong>40M<span>+</span></strong><p>Detector readings across 64 channels. Multithreaded Python pipelines cut processing latency by 85% and increased throughput 10–40×.</p></div>
           <div><strong>99<span>%+</span></strong><p>Peak-detection accuracy with a 12-stage framework, checked against 10+ validation metrics in under 100 ms per cycle.</p></div>
           <div><strong>4K<span>+</span></strong><p>Datasets handled by desktop automation that reduced manual peak identification by 90% and cut commissioning from weeks to days.</p></div>
         </div>
       </div>
+    </section>
+
+    <section class="photo-sequence" aria-labelledby="photos-title">
+      <div class="page ribbon-heading"><h2 id="photos-title">In <em>frames.</em></h2><span class="kicker">Photo journal</span></div>
+      <div class="ribbon-scroll"><div class="photo-ribbon">
+        <a class="photo-frame" href="portrait.png"><img src="photos/portrait-print.webp" alt="Tathagata by the water at night" loading="lazy"><span><b>01</b>By the water</span></a>
+        <a class="photo-frame" href="lecture-hall.webp"><img src="lecture-hall.webp" alt="A laptop open in a university lecture hall" loading="lazy"><span><b>02</b>Between lectures</span></a>
+        <a class="photo-frame" href="workstation.jpeg"><img src="workstation.jpeg" alt="A workstation with an open laptop" loading="lazy"><span><b>03</b>At the desk</span></a>
+        <a class="photo-frame" href="honour-hackathon.png"><img src="photos/hackathon.webp" alt="The team on stage with the AI for Bharat award" loading="lazy"><span><b>04</b>Hackathon day</span></a>
+      </div></div>
+      <dialog class="photo-dialog" aria-labelledby="lightbox-caption">
+        <div class="viewer-bar"><span id="lightbox-count"></span><button type="button" class="close-photo" aria-label="Close photograph">Close ×</button></div>
+        <img class="viewer-image" alt="">
+        <div class="viewer-foot"><button type="button" class="previous-photo" aria-label="Previous photograph">←</button><p id="lightbox-caption"></p><button type="button" class="next-photo" aria-label="Next photograph">→</button></div>
+      </dialog>
     </section>
 
     <section class="page section about" id="about" aria-labelledby="about-title">
@@ -202,11 +199,11 @@
     </section>
 
     <section class="page section recognition" id="recognition" aria-labelledby="rec-title">
-      <div class="section-heading"><h2 id="rec-title">Recognition<em>.</em></h2></div>
+      <div class="section-heading"><h2 id="rec-title">On the <em>record.</em></h2></div>
       <div class="recognition-layout">
         <figure class="award-print">
           <img src="photos/hackathon.webp" width="1200" height="686" alt="The team on stage with the ₹1 lakh AI for Bharat award" loading="lazy">
-          <figcaption>AI for Bharat Hackathon <span>May 2026</span></figcaption>
+          <figcaption>AI for Bharat <strong>Hackathon winners.</strong><span>May 2026</span></figcaption>
         </figure>
         <dl class="honours">
           <div><dt>Jul 2026</dt><dd><a href="honour-paper.png">Research paper accepted at IDBA <span class="arrow" aria-hidden="true"></span></a><p>A knowledge-graph approach to predictive market intelligence and economic decision analytics.</p></dd></div>
@@ -221,7 +218,7 @@
   <footer id="contact">
     <div class="page">
       <div class="footer-main">
-        <div><p class="eyebrow">Get in touch</p><h2>Say <em>hello.</em></h2></div>
+        <div><p class="eyebrow">Get in touch</p><h2>Let’s <em>talk.</em></h2></div>
         <div class="contact-details">
           <a class="email" href="mailto:sen.tathagata5@gmail.com">sen.tathagata5@gmail.com <span class="arrow" aria-hidden="true"></span></a>
           <a href="tel:+918452034860">+91 84520 34860</a>
