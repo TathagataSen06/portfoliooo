@@ -22,26 +22,29 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="masthead">
     <div class="page masthead-inner">
-      <a class="identity" href="#top" aria-label="Tathagata Sen, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Tathagata Sen</a>
-      <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a class="contact-nav" href="#contact">Get in touch <span class="arrow" aria-hidden="true"></span></a></nav>
+      <a class="identity" href="#top" aria-label="Tathagata Sen, home">T<span>athagata</span><i> Sen</i></a>
+      <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a></nav>
+      <a class="contact-nav" href="#contact">Get in touch <span class="arrow" aria-hidden="true"></span></a>
     </div>
   </header>
   <main id="main">
     <section class="cover" aria-labelledby="name">
-      <div class="page cover-grid">
-        <div class="intro-copy">
-          <p class="kicker role">Software engineer <span>·</span> Mumbai, India</p>
-          <h1 id="name">Tathagata <span>Sen</span></h1>
-          <p class="intro-lede">I’m a final-year computer science student at BIT Mesra. At BARC, I wrote Python tools to find peaks in detector readings.</p>
-          <div class="intro-links"><a class="button" href="#work">See my projects <span class="down" aria-hidden="true">↓</span></a><a class="underlink" href="https://github.com/TathagataSen06">GitHub <span class="arrow" aria-hidden="true"></span></a></div>
-        </div>
-        <img class="cover-photo" src="portrait.png" width="758" height="773" fetchpriority="high" alt="Tathagata by the water at night">
+      <div class="hero-stage">
+        <div class="hero-photo-layer hero-backdrop" aria-hidden="true"><img class="cover-photo" src="portrait.png" width="758" height="773" alt="" fetchpriority="high"></div>
+        <div class="hero-dateline"><span>Software engineer</span><span>Mumbai, India</span></div>
+        <h1 class="hero-name" id="name" aria-label="Tathagata Sen"><span aria-hidden="true">Tathagata</span> <i aria-hidden="true">Sen</i></h1>
+        <div class="hero-photo-layer hero-subject"><img src="photos/portrait-cut.webp" width="465" height="540" alt="Tathagata by the water at night"></div>
+      </div>
+      <div class="hero-strip">
+        <p class="intro-lede">I’m a final-year computer science student at BIT Mesra. At BARC, I wrote Python tools to find peaks in detector readings.</p>
+        <div class="intro-links"><a class="underlink" href="https://github.com/TathagataSen06">GitHub <span class="arrow" aria-hidden="true"></span></a><a class="button" href="#work">See my projects <span class="down" aria-hidden="true">↓</span></a></div>
       </div>
     </section>
     <section class="work section page" id="work" aria-labelledby="work-title">
       <div class="section-heading work-heading"><h2 id="work-title">Projects</h2><div class="archive-actions">
         <div class="layout-switch" role="group" aria-label="Project layout" hidden>
-          <button type="button" data-view="shelf" aria-pressed="true"><i class="shelf-icon" aria-hidden="true"></i>Shelf</button>
+          <button type="button" data-view="gallery" aria-pressed="true">Gallery</button>
+          <button type="button" data-view="shelf" aria-pressed="false"><i class="shelf-icon" aria-hidden="true"></i>Shelf</button>
           <button type="button" data-view="index" aria-pressed="false"><i class="list-icon" aria-hidden="true"></i>Index</button>
         </div><a class="underlink" href="https://github.com/TathagataSen06?tab=repositories">All repositories <span class="arrow" aria-hidden="true"></span></a></div></div>
       <div class="case-browser">
@@ -168,8 +171,9 @@
           </figure>
       </div>
       <div class="lab-notes">
-        <p>We had more than 40 million readings from 64 detector channels. I used Python threads to process them in parallel. Latency dropped by 85%, and throughput rose by 10–40×.</p>
-        <p>The 12-stage peak finder ran in under 100 milliseconds per cycle, with over 99% accuracy. Across 4,000-plus datasets, the desktop tool cut manual peak identification by 90% and brought commissioning down from weeks to days.</p>
+        <div><h3>Detector readings</h3><p>I used Python threads to process more than 40 million readings from 64 channels. Latency dropped by 85%, and throughput rose by 10–40×.</p></div>
+        <div><h3>Peak detection</h3><p>The 12-stage peak finder ran in under 100 milliseconds per cycle, with over 99% accuracy.</p></div>
+        <div><h3>Commissioning</h3><p>Across 4,000-plus datasets, the desktop tool cut manual peak identification by 90% and brought commissioning down from weeks to days.</p></div>
       </div>
       </div>
     </section>
@@ -238,10 +242,11 @@
     </section>
   </main>
 
-  <footer id="contact">
+  <footer id="contact" aria-labelledby="contact-title">
+    <div class="footer-dots" aria-hidden="true"></div>
     <div class="page">
       <div class="footer-main">
-        <h2>Contact</h2>
+        <h2 id="contact-title">Contact</h2>
         <div class="contact-details">
           <div class="contact-email">
             <a class="email" href="mailto:sen.tathagata5@gmail.com">sen.tathagata5@gmail.com <span class="arrow" aria-hidden="true"></span></a>
@@ -249,9 +254,11 @@
             <span class="copy-status" role="status"></span>
           </div>
           <a href="tel:+918452034860">+91 84520 34860</a>
-          <div class="socials"><a href="https://github.com/TathagataSen06">GitHub</a><a href="https://www.linkedin.com/in/tathagatasen05/">LinkedIn</a><a href="https://leetcode.com/u/tathagatasen/">LeetCode</a></div>
         </div>
+        <nav class="footer-links" aria-label="Explore portfolio"><h3>Explore</h3><a href="#work">Work</a><a href="#experience">Experience</a><a href="#recognition">Awards &amp; research</a></nav>
+        <div class="footer-links"><h3>Elsewhere</h3><a href="https://github.com/TathagataSen06">GitHub</a><a href="https://www.linkedin.com/in/tathagatasen05/">LinkedIn</a><a href="https://leetcode.com/u/tathagatasen/">LeetCode</a></div>
       </div>
+      <div class="footer-signature" aria-hidden="true"><span>Tathagata</span> <i>Sen</i></div>
       <div class="footnote"><span>© 2026 Tathagata Sen</span><a href="#top">Back to top ↑</a></div>
     </div>
   </footer>

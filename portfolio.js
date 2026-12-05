@@ -15,6 +15,15 @@ caseIndex.setAttribute('role', 'tablist');
 caseIndex.setAttribute('aria-orientation', 'horizontal');
 shelfControls.hidden = false;
 tabs.forEach((tab, index) => {
+  const shot = panels[index].querySelector('.software-shot img');
+  if (shot) {
+    const preview = document.createElement('img');
+    preview.className = 'gallery-shot';
+    preview.alt = '';
+    preview.loading = 'lazy';
+    preview.src = shot.getAttribute('src');
+    tab.querySelector('.case-front').append(preview);
+  }
   tab.setAttribute('role', 'tab');
   tab.setAttribute('aria-controls', panels[index].id);
   panels[index].setAttribute('role', 'tabpanel');
@@ -25,10 +34,9 @@ tabs.forEach((tab, index) => {
 function centreCover() {
   if (browserPanel.dataset.view === 'index') return;
   const item = tabs[selectedCase];
-  const offset = item.getBoundingClientRect().left - caseIndex.getBoundingClientRect().left;
-  caseIndex.scrollLeft += offset - (caseIndex.clientWidth - item.offsetWidth) / 2;
+  caseIndex.scrollLeft = item.offsetLeft + item.offsetWidth / 2 - caseIndex.clientWidth / 2;
 }
-function selectCase(index) {
+function selectCase(index, recenter = true) {
   selectedCase = index;
   shelfStatus.textContent = tabs[index].querySelector('.case-front strong').textContent + ' · ' + (index + 1) + '/' + tabs.length;
   tabs.forEach((tab, position) => {
@@ -36,11 +44,14 @@ function selectCase(index) {
     tab.setAttribute('aria-selected', String(active));
     tab.tabIndex = active ? 0 : -1;
     panels[position].hidden = !active;
-    const depth = Math.min(Math.abs(index - position), 3);
+    const distance = Math.max(-3, Math.min(3, position - index));
+    const depth = Math.abs(distance);
+    tab.style.setProperty('--ribbon-angle', (-distance * 10) + 'deg');
+    tab.style.setProperty('--ribbon-offset', (depth * depth * 4) + 'px');
     tab.style.setProperty('--rise', depth * 3 + 'px');
     tab.style.setProperty('--recession', 1 - depth * .045);
   });
-  centreCover();
+  if (recenter) centreCover();
 }
 caseIndex.addEventListener('transitionend', event => {
   if (event.target === tabs[selectedCase] && event.propertyName === 'flex-basis') centreCover();
@@ -58,7 +69,7 @@ tabs.forEach((tab, index) => {
   tab.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
-    if (supportsViewer && index === selectedCase && browserPanel.dataset.view === 'shelf') {
+    if (supportsViewer && index === selectedCase && browserPanel.dataset.view !== 'index') {
       openViewer('project', index, tab);
     } else {
       openCase(index);
@@ -91,8 +102,25 @@ viewSwitch.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (button) setArchiveView(button.dataset.view);
 });
-setArchiveView('shelf');
+setArchiveView('gallery');
 selectCase(selectedFromUrl() >= 0 ? selectedFromUrl() : coverTab);
+// A swipe settles the same project as its tab or arrow button.
+let gallerySettle;
+caseIndex.addEventListener('scroll', () => {
+  clearTimeout(gallerySettle);
+  if (browserPanel.dataset.view !== 'gallery') return;
+  gallerySettle = setTimeout(() => {
+    if (browserPanel.dataset.view !== 'gallery') return;
+    const center = caseIndex.scrollLeft + caseIndex.clientWidth / 2;
+    const distance = tab => Math.abs(tab.offsetLeft + tab.offsetWidth / 2 - center);
+    const nearest = tabs.reduce((best, tab) => distance(tab) < distance(best) ? tab : best);
+    const index = tabs.indexOf(nearest);
+    if (index !== selectedCase) {
+      selectCase(index, false);
+      history.replaceState(history.state, '', tabs[index].hash);
+    }
+  }, 150);
+}, { passive: true });
 window.addEventListener('resize', centreCover);
 window.addEventListener('hashchange', () => {
   const index = selectedFromUrl();
@@ -260,7 +288,7 @@ if (supportsViewer) {
 }
 
 // Keep the current section visible in the persistent navigation.
-const navLinks = Array.from(document.querySelectorAll('.masthead nav a'));
+const navLinks = Array.from(document.querySelectorAll('.masthead a[href^="#"]:not(.identity)'));
 const navSections = navLinks.map(link => document.querySelector(link.hash));
 const masthead = document.querySelector('.masthead');
 let navFrame = 0;
