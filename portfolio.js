@@ -16,6 +16,10 @@ const tabs = Array.from(caseIndex.querySelectorAll('a'));
 const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
 const shelfControls = document.querySelector('.shelf-controls');
 const shelfStatus = shelfControls.querySelector('.shelf-status');
+const browserPanel = caseIndex.closest('.case-browser');
+const viewSwitch = document.querySelector('.layout-switch');
+const viewer = document.querySelector('.photo-dialog');
+const supportsViewer = typeof viewer.showModal === 'function';
 const coverTab = tabs.findIndex(tab => tab.hash === '#case-sanchaarsetu');
 let selectedCase = coverTab;
 caseIndex.setAttribute('role', 'tablist');
@@ -30,6 +34,7 @@ tabs.forEach((tab, index) => {
 });
 
 function centreCover() {
+  if (browserPanel.dataset.view === 'index') return;
   const item = tabs[selectedCase];
   const offset = item.getBoundingClientRect().left - caseIndex.getBoundingClientRect().left;
   caseIndex.scrollLeft += offset - (caseIndex.clientWidth - item.offsetWidth) / 2;
@@ -64,7 +69,11 @@ tabs.forEach((tab, index) => {
   tab.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
-    openCase(index);
+    if (supportsViewer && index === selectedCase && browserPanel.dataset.view === 'shelf') {
+      openViewer('project', index, tab);
+    } else {
+      openCase(index);
+    }
   });
   tab.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -80,6 +89,20 @@ tabs.forEach((tab, index) => {
     openCase(next);
   });
 });
+function setArchiveView(view) {
+  browserPanel.dataset.view = view;
+  caseIndex.setAttribute('aria-orientation', view === 'index' ? 'vertical' : 'horizontal');
+  viewSwitch.querySelectorAll('button').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.view === view));
+  });
+  centreCover();
+}
+viewSwitch.hidden = false;
+viewSwitch.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (button) setArchiveView(button.dataset.view);
+});
+setArchiveView('shelf');
 selectCase(selectedFromUrl() >= 0 ? selectedFromUrl() : coverTab);
 window.addEventListener('resize', centreCover);
 window.addEventListener('hashchange', () => {
@@ -152,34 +175,165 @@ board.addEventListener('pointerleave', restPlate);
 canTilt.addEventListener('change', restPlate);
 
 
-// A frame remains a direct link to the original photograph without dialog support.
-const viewer = document.querySelector('.photo-dialog');
+// The reader uses the project text, screenshots and repository links already on the shelf.
 const frames = Array.from(document.querySelectorAll('.photo-frame'));
-if (typeof viewer.showModal === 'function') {
-  const viewerImage = viewer.querySelector('.viewer-image');
-  const caption = viewer.querySelector('#lightbox-caption');
-  const counter = viewer.querySelector('#lightbox-count');
-  let frameIndex = 0;
-  function showFrame(index) {
-    frameIndex = (index + frames.length) % frames.length;
-    const frame = frames[frameIndex];
+const viewerMedia = viewer.querySelector('.viewer-media');
+const viewerImage = viewer.querySelector('.viewer-image');
+const viewerCaption = viewer.querySelector('#lightbox-caption');
+const viewerZoom = viewer.querySelector('.zoom-image');
+const viewerFacts = viewer.querySelector('.viewer-facts');
+const viewerOriginal = viewer.querySelector('.original-image');
+let viewerMode = 'photo';
+let viewerIndex = 0;
+let opener;
+
+function setZoom(active) {
+  viewerMedia.classList.toggle('is-zoomed', active);
+  viewerMedia.tabIndex = active ? 0 : -1;
+  viewerZoom.setAttribute('aria-pressed', String(active));
+  viewerZoom.textContent = active ? 'Fit image' : 'Zoom 2×';
+  viewerMedia.scrollTo(0, 0);
+}
+
+function showProject(index) {
+  const panel = panels[index];
+  const shot = panel.querySelector('.software-shot');
+  const illustration = panel.querySelector('.case-illustration img');
+  const title = panel.querySelector('h3').textContent;
+  viewerCaption.textContent = title;
+  viewerImage.src = shot ? shot.href : illustration.src;
+  viewerImage.alt = shot ? shot.querySelector('img').alt : title + ' process illustration';
+  viewerMedia.style.setProperty('--backing', shot ? '#0b1411' : tabs[index].style.getPropertyValue('--box'));
+  viewer.querySelector('.viewer-category').textContent = tabs[index].querySelector('small').textContent;
+  viewer.querySelector('.viewer-description').textContent = panel.querySelector('.case-text p').textContent;
+  viewer.querySelector('.viewer-stack').textContent = panel.querySelector('.tools-line').textContent;
+  viewer.querySelector('.viewer-repo').href = panel.querySelector('.case-text a').href;
+
+  const steps = panel.querySelectorAll('.trace-point,.process-steps li');
+  viewerFacts.replaceChildren();
+  viewerFacts.hidden = !steps.length;
+  if (steps.length) {
+    const term = document.createElement('dt');
+    term.textContent = 'How it works';
+    const definition = document.createElement('dd');
+    definition.textContent = Array.from(steps, step => step.dataset.caption || step.textContent).join(steps[0].dataset.caption ? ' ' : ' → ');
+    viewerFacts.append(term, definition);
+  }
+}
+function showViewerItem(index) {
+  const project = viewerMode === 'project';
+  const length = project ? panels.length : frames.length;
+  viewerIndex = (index + length) % length;
+  setZoom(false);
+  if (project) {
+    showProject(viewerIndex);
+  } else {
+    const frame = frames[viewerIndex];
+    viewerMedia.style.removeProperty('--backing');
     viewerImage.src = frame.href;
     viewerImage.alt = frame.querySelector('img').alt;
-    caption.textContent = frame.querySelector('span').lastChild.textContent;
-    counter.textContent = (frameIndex + 1) + ' / ' + frames.length;
+    viewerCaption.textContent = frame.querySelector('span').lastChild.textContent;
   }
-  frames.forEach((frame, index) => frame.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+  viewerOriginal.href = viewerImage.src;
+  viewer.querySelector('#lightbox-count').textContent = (viewerIndex + 1) + ' / ' + length;
+  viewer.querySelector('.viewer-position').textContent = viewerCaption.textContent + ' · ' + (viewerIndex + 1) + ' of ' + length;
+  viewer.scrollTop = 0;
+}
+function openViewer(mode, index, trigger) {
+  viewerMode = mode;
+  opener = trigger;
+  const project = mode === 'project';
+  const item = project ? 'project' : 'photograph';
+  const origin = trigger.getBoundingClientRect();
+  viewer.dataset.mode = mode;
+  viewer.querySelector('.viewer-context').textContent = project ? 'Selected work' : 'Photo journal';
+  viewer.querySelector('.viewer-project-info').hidden = !project;
+  viewer.querySelector('.viewer-category').hidden = !project;
+  viewer.querySelector('.previous-photo').setAttribute('aria-label', 'Previous ' + item);
+  viewer.querySelector('.next-photo').setAttribute('aria-label', 'Next ' + item);
+  viewerMedia.setAttribute('aria-label', project ? 'Project image' : 'Photograph');
+  showViewerItem(index);
+  viewer.showModal();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && typeof viewerMedia.animate === 'function') {
+    const end = viewerMedia.getBoundingClientRect();
+    const dx = origin.left + origin.width / 2 - end.left - end.width / 2;
+    const dy = origin.top + origin.height / 2 - end.top - end.height / 2;
+    const scale = Math.max(.22, Math.min(1, origin.width / end.width));
+    viewerMedia.animate([
+      { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + scale + ')', opacity: .4 },
+      { transform: 'none', opacity: 1 }
+    ], { duration: 340, easing: 'cubic-bezier(.17,.77,.22,1)' });
+  }
+}
+function connectViewer(link, mode, index) {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.button !== 0) return;
     event.preventDefault();
-    showFrame(index);
-    viewer.showModal();
-  }));
+    openViewer(mode, index, link);
+  });
+}
+if (supportsViewer) {
+  const projectButton = shelfControls.querySelector('.open-project');
+  projectButton.hidden = false;
+  projectButton.addEventListener('click', () => openViewer('project', selectedCase, projectButton));
+  frames.forEach((frame, index) => connectViewer(frame, 'photo', index));
+  panels.forEach((panel, index) => {
+    const shot = panel.querySelector('.software-shot');
+    if (shot) connectViewer(shot, 'project', index);
+  });
+  viewerZoom.addEventListener('click', () => setZoom(!viewerMedia.classList.contains('is-zoomed')));
   viewer.querySelector('.close-photo').addEventListener('click', () => viewer.close());
-  viewer.querySelector('.previous-photo').addEventListener('click', () => showFrame(frameIndex - 1));
-  viewer.querySelector('.next-photo').addEventListener('click', () => showFrame(frameIndex + 1));
+  viewer.querySelector('.previous-photo').addEventListener('click', () => showViewerItem(viewerIndex - 1));
+  viewer.querySelector('.next-photo').addEventListener('click', () => showViewerItem(viewerIndex + 1));
   viewer.addEventListener('keydown', event => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (event.target === viewerMedia && viewerMedia.classList.contains('is-zoomed')) return;
     event.preventDefault();
-    showFrame(frameIndex + (event.key === 'ArrowRight' ? 1 : -1));
+    showViewerItem(viewerIndex + (event.key === 'ArrowRight' ? 1 : -1));
+  });
+  viewer.addEventListener('close', () => {
+    setZoom(false);
+    opener?.focus({ preventScroll: true });
+  });
+}
+
+// Keep the current section visible in the persistent navigation.
+const navLinks = Array.from(document.querySelectorAll('.masthead nav a'));
+const navSections = navLinks.map(link => document.querySelector(link.hash));
+const masthead = document.querySelector('.masthead');
+let navFrame = 0;
+function updateNav() {
+  navFrame = 0;
+  const inset = masthead.offsetHeight + 30;
+  const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  navLinks.forEach((link, index) => {
+    const bounds = navSections[index].getBoundingClientRect();
+    const current = atBottom ? index === navLinks.length - 1 : bounds.top <= inset && bounds.bottom > inset;
+    if (current) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+function scheduleNav() {
+  if (!navFrame) navFrame = requestAnimationFrame(updateNav);
+}
+window.addEventListener('scroll', scheduleNav, { passive: true });
+window.addEventListener('resize', scheduleNav);
+updateNav();
+
+const copyEmail = document.querySelector('.copy-email');
+if (navigator.clipboard?.writeText) {
+  const status = document.querySelector('.copy-status');
+  let clearStatus;
+  copyEmail.hidden = false;
+  copyEmail.addEventListener('click', async () => {
+    const address = document.querySelector('.contact-details .email').href.slice('mailto:'.length);
+    try {
+      await navigator.clipboard.writeText(address);
+      status.textContent = 'Email copied.';
+    } catch {
+      status.textContent = 'Select the address to copy it.';
+    }
+    window.clearTimeout(clearStatus);
+    clearStatus = window.setTimeout(() => { status.textContent = ''; }, 3000);
   });
 }

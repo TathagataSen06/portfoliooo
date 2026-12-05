@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#121816">
+  <meta name="theme-color" content="#101a18">
   <title>Tathagata Sen — Software Engineer</title>
   <meta name="description" content="Tathagata Sen's engineering portfolio. Backend systems, machine learning, and scientific computing at BARC. Based in Mumbai, India.">
   <link rel="canonical" href="https://tathagatasen.vercel.app/">
@@ -13,14 +13,14 @@
   <meta property="og:description" content="Selected projects, photographs, and engineering work from Mumbai.">
   <meta property="og:image" content="https://tathagatasen.vercel.app/portrait.png">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%23121816'/%3E%3Ctext x='30' y='46' text-anchor='middle' fill='%23ff7749' font-size='45' font-style='italic' font-family='Georgia,serif'%3Ets%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%23121816'/%3E%3Ctext x='30' y='46' text-anchor='middle' fill='%23ecc193' font-size='45' font-style='italic' font-family='Georgia,serif'%3Ets%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="./fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./portfolio.css">
   <script defer src="./portfolio.js"></script>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="masthead" id="top">
+  <header class="masthead">
     <div class="page masthead-inner">
       <a class="identity" href="#top" aria-label="Tathagata Sen, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Tathagata Sen</a>
       <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a class="contact-nav" href="#contact">Get in touch <span class="arrow" aria-hidden="true"></span></a></nav>
@@ -52,7 +52,11 @@
       </div>
     </section>
     <section class="work section page" id="work" aria-labelledby="work-title">
-      <div class="section-heading"><h2 id="work-title">Selected <em>work.</em></h2><a class="underlink" href="https://github.com/TathagataSen06?tab=repositories">All repositories <span class="arrow" aria-hidden="true"></span></a></div>
+      <div class="section-heading work-heading"><h2 id="work-title">Selected <em>work.</em></h2><div class="archive-actions">
+        <div class="layout-switch" role="group" aria-label="Project layout" hidden>
+          <button type="button" data-view="shelf" aria-pressed="true"><i class="shelf-icon" aria-hidden="true"></i>Shelf</button>
+          <button type="button" data-view="index" aria-pressed="false"><i class="list-icon" aria-hidden="true"></i>Index</button>
+        </div><a class="underlink" href="https://github.com/TathagataSen06?tab=repositories">All repositories <span class="arrow" aria-hidden="true"></span></a></div></div>
       <div class="case-browser">
         <div class="shelf-set">
           <div class="case-index" aria-label="Project archive">
@@ -85,7 +89,7 @@
               <span class="case-front" aria-hidden="true"><small>Sales automation</small><strong>RFP Automation</strong><img src="art/proposal.svg" alt=""><span class="cover-code">07 / 07</span></span>
             </a>
           </div>
-          <div class="shelf-controls" hidden><button type="button" class="previous-case" aria-label="Previous project">←</button><span class="shelf-status" aria-live="polite"></span><button type="button" class="next-case" aria-label="Next project">→</button></div>
+          <div class="shelf-controls" hidden><button type="button" class="previous-case" aria-label="Previous project">←</button><span class="shelf-status" aria-live="polite"></span><button type="button" class="next-case" aria-label="Next project">→</button><button type="button" class="open-project" hidden>Open project <span class="arrow" aria-hidden="true"></span></button></div>
         </div>
         <div class="case-panels">
           <article class="case-panel case-registry" id="case-sanchaarsetu" aria-labelledby="heading-sanchaarsetu">
@@ -163,7 +167,7 @@
       </div>
     </section>
 
-    <section class="photo-sequence" aria-labelledby="photos-title">
+    <section class="photo-sequence" id="photographs" aria-labelledby="photos-title">
       <div class="page ribbon-heading"><h2 id="photos-title">In <em>frames.</em></h2><span class="kicker">Photo journal</span></div>
       <div class="ribbon-scroll"><div class="photo-ribbon">
         <a class="photo-frame" href="portrait.png"><img src="photos/portrait-print.webp" alt="Tathagata by the water at night" loading="lazy"><span><b>01</b>By the water</span></a>
@@ -171,11 +175,7 @@
         <a class="photo-frame" href="workstation.jpeg"><img src="workstation.jpeg" alt="A workstation with an open laptop" loading="lazy"><span><b>03</b>At the desk</span></a>
         <a class="photo-frame" href="honour-hackathon.png"><img src="photos/hackathon.webp" alt="The team on stage with the AI for Bharat award" loading="lazy"><span><b>04</b>Hackathon day</span></a>
       </div></div>
-      <dialog class="photo-dialog" aria-labelledby="lightbox-caption">
-        <div class="viewer-bar"><span id="lightbox-count"></span><button type="button" class="close-photo" aria-label="Close photograph">Close ×</button></div>
-        <img class="viewer-image" alt="">
-        <div class="viewer-foot"><button type="button" class="previous-photo" aria-label="Previous photograph">←</button><p id="lightbox-caption"></p><button type="button" class="next-photo" aria-label="Next photograph">→</button></div>
-      </dialog>
+
     </section>
 
     <section class="page section about" id="about" aria-labelledby="about-title">
@@ -201,16 +201,34 @@
     <section class="page section recognition" id="recognition" aria-labelledby="rec-title">
       <div class="section-heading"><h2 id="rec-title">On the <em>record.</em></h2></div>
       <div class="recognition-layout">
-        <figure class="award-print">
-          <img src="photos/hackathon.webp" width="1200" height="686" alt="The team on stage with the ₹1 lakh AI for Bharat award" loading="lazy">
-          <figcaption>AI for Bharat <strong>Hackathon winners.</strong><span>May 2026</span></figcaption>
-        </figure>
-        <dl class="honours">
-          <div><dt>Jul 2026</dt><dd><a href="honour-paper.png">Research paper accepted at IDBA <span class="arrow" aria-hidden="true"></span></a><p>A knowledge-graph approach to predictive market intelligence and economic decision analytics.</p></dd></div>
-          <div><dt>May 2026</dt><dd><strong>AI for Bharat Hackathon winner</strong><p>₹1 lakh PAN IIT award for SanchaarSetu, recognised by Karnataka’s Department of Industry &amp; Commerce.</p></dd></div>
-          <div><dt>Sep 2025</dt><dd><a href="honour-incubation.png">Startup incubation <span class="arrow" aria-hidden="true"></span></a><p>SaviHer secured incubation at Bhamashah Techno Hub and applied for iSTART seed funding.</p></dd></div>
-          <div><dt>LeetCode</dt><dd><a href="https://leetcode.com/u/tathagatasen/">Knight <span class="arrow" aria-hidden="true"></span></a><p>1,876 peak contest rating and 600+ problems solved.</p></dd></div>
-        </dl>
+        <div class="record-stage">
+          <figure class="record-plate" data-record="award"><img src="photos/hackathon.webp" width="1200" height="686" alt="The team on stage with the ₹1 lakh AI for Bharat award" loading="lazy"><figcaption>AI for Bharat <em>Hackathon winners</em></figcaption></figure>
+          <figure class="record-plate" data-record="paper"><div class="paper-cover" aria-hidden="true"><span>Knowledge graphs</span><strong>IDBA<i>2026</i></strong><span>Economic decision analytics</span></div><figcaption>Research <em>Paper acceptance</em></figcaption></figure>
+          <figure class="record-plate" data-record="incubation"><img src="honour-incubation.png" alt="Exterior of Bhamashah Techno Hub" loading="lazy"><figcaption>SaviHer <em>Bhamashah Techno Hub</em></figcaption></figure>
+          <figure class="record-plate" data-record="knight"><img src="honour-leetcode.png" alt="Tathagata’s LeetCode contest profile" loading="lazy"><figcaption>Competitive programming <em>LeetCode Knight</em></figcaption></figure>
+        </div>
+        <div class="record-ledger">
+          <details name="record" data-record="award" open>
+            <summary><small>May 2026</small><strong>AI for Bharat Hackathon winner</strong></summary>
+            <p>₹1 lakh PAN IIT award for SanchaarSetu, recognised by Karnataka’s Department of Industry &amp; Commerce.</p>
+            <a class="underlink" href="honour-hackathon.png">View the team photograph <span class="arrow" aria-hidden="true"></span></a>
+          </details>
+          <details name="record" data-record="paper">
+            <summary><small>Jul 2026</small><strong>Research paper accepted at IDBA</strong></summary>
+            <p>A knowledge-graph approach to predictive market intelligence and economic decision analytics.</p>
+            <a class="underlink" href="honour-paper.png">Read the acceptance letter <span class="arrow" aria-hidden="true"></span></a>
+          </details>
+          <details name="record" data-record="incubation">
+            <summary><small>Sep 2025</small><strong>Startup incubation</strong></summary>
+            <p>SaviHer secured incubation at Bhamashah Techno Hub and applied for iSTART seed funding.</p>
+            <a class="underlink" href="honour-incubation.png">View the Techno Hub <span class="arrow" aria-hidden="true"></span></a>
+          </details>
+          <details name="record" data-record="knight">
+            <summary><small>LeetCode</small><strong>Knight</strong></summary>
+            <p>1,876 peak contest rating and 600+ problems solved.</p>
+            <a class="underlink" href="https://leetcode.com/u/tathagatasen/">Visit LeetCode profile <span class="arrow" aria-hidden="true"></span></a>
+          </details>
+        </div>
       </div>
     </section>
   </main>
@@ -220,7 +238,12 @@
       <div class="footer-main">
         <div><p class="eyebrow">Get in touch</p><h2>Let’s <em>talk.</em></h2></div>
         <div class="contact-details">
-          <a class="email" href="mailto:sen.tathagata5@gmail.com">sen.tathagata5@gmail.com <span class="arrow" aria-hidden="true"></span></a>
+          <div class="card-signature"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Tathagata Sen<small>Software engineer · Mumbai</small></span></div>
+          <div class="contact-email">
+            <a class="email" href="mailto:sen.tathagata5@gmail.com">sen.tathagata5@gmail.com <span class="arrow" aria-hidden="true"></span></a>
+            <button type="button" class="copy-email" hidden>Copy email</button>
+            <span class="copy-status" role="status"></span>
+          </div>
           <a href="tel:+918452034860">+91 84520 34860</a>
           <div class="socials"><a href="https://github.com/TathagataSen06">GitHub</a><a href="https://www.linkedin.com/in/tathagatasen05/">LinkedIn</a><a href="https://leetcode.com/u/tathagatasen/">LeetCode</a></div>
         </div>
@@ -228,5 +251,32 @@
       <div class="footnote"><span>© 2026 Tathagata Sen</span><a href="#top">Back to top ↑</a></div>
     </div>
   </footer>
+  <dialog class="photo-dialog" aria-labelledby="lightbox-caption">
+    <div class="viewer-bar">
+      <div><span class="viewer-context"></span><span id="lightbox-count"></span></div>
+      <button type="button" class="close-photo" aria-label="Close viewer" autofocus>Close <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="viewer-spread">
+      <div class="viewer-figure">
+        <div class="viewer-media" role="region" aria-label="Image"><img class="viewer-image" alt=""></div>
+        <div class="viewer-tools"><button type="button" class="zoom-image" aria-pressed="false">Zoom 2×</button><a class="original-image" target="_blank" rel="noopener">Open original <span class="arrow" aria-hidden="true"></span></a></div>
+      </div>
+      <div class="viewer-copy">
+        <span class="viewer-category kicker"></span>
+        <h2 id="lightbox-caption"></h2>
+        <div class="viewer-project-info">
+          <p class="viewer-description"></p>
+          <dl class="viewer-facts"></dl>
+          <p class="viewer-stack"></p>
+          <a class="viewer-repo underlink">View repository <span class="arrow" aria-hidden="true"></span></a>
+        </div>
+      </div>
+    </div>
+    <div class="viewer-foot">
+      <button type="button" class="previous-photo" aria-label="Previous photograph">←</button>
+      <span class="viewer-position" aria-live="polite"></span>
+      <button type="button" class="next-photo" aria-label="Next photograph">→</button>
+    </div>
+  </dialog>
 </body>
 </html>
