@@ -1,16 +1,5 @@
 'use strict';
 
-const inkMix = document.querySelector('#ink-mix');
-const portrait = document.querySelector('.portrait');
-inkMix.closest('label').hidden = false;
-function mixPortrait() {
-  const percent = Number(inkMix.value);
-  portrait.style.setProperty('--ink-edge', percent + '%');
-  inkMix.setAttribute('aria-valuetext', percent + '% ink');
-}
-inkMix.addEventListener('input', mixPortrait);
-mixPortrait();
-
 const caseIndex = document.querySelector('.case-index');
 const tabs = Array.from(caseIndex.querySelectorAll('a'));
 const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
@@ -149,32 +138,6 @@ document.querySelectorAll('.trace-controls').forEach(controls => {
   });
 });
 
-// The wire drawing and the two print plates move on separate planes.
-const board = document.querySelector('.art-board');
-const canTilt = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-board.addEventListener('pointermove', event => {
-  if (!canTilt.matches || event.pointerType === 'touch') return;
-  const face = portrait.getBoundingClientRect();
-  const lx = (event.clientX - face.left) / face.width;
-  const ly = (event.clientY - face.top) / face.height;
-  portrait.toggleAttribute('data-lens', lx >= 0 && lx <= 1 && ly >= 0 && ly <= 1);
-  portrait.style.setProperty('--lens-x', (lx * 100).toFixed(1) + '%');
-  portrait.style.setProperty('--lens-y', (ly * 100).toFixed(1) + '%');
-  const rect = board.getBoundingClientRect();
-  const x = (event.clientX - rect.left) / rect.width - 0.5;
-  const y = (event.clientY - rect.top) / rect.height - 0.5;
-  board.style.setProperty('--pan-x', (x * 13).toFixed(1) + 'px');
-  board.style.setProperty('--pan-y', (y * 8).toFixed(1) + 'px');
-});
-function restPlate() {
-  portrait.removeAttribute('data-lens');
-  board.style.removeProperty('--pan-x');
-  board.style.removeProperty('--pan-y');
-}
-board.addEventListener('pointerleave', restPlate);
-canTilt.addEventListener('change', restPlate);
-
-
 // The reader uses the project text, screenshots and repository links already on the shelf.
 const frames = Array.from(document.querySelectorAll('.photo-frame'));
 const viewerMedia = viewer.querySelector('.viewer-media');
@@ -232,10 +195,9 @@ function showViewerItem(index) {
     viewerMedia.style.removeProperty('--backing');
     viewerImage.src = frame.href;
     viewerImage.alt = frame.querySelector('img').alt;
-    viewerCaption.textContent = frame.querySelector('span').lastChild.textContent;
+    viewerCaption.textContent = frame.querySelector('span').textContent;
   }
   viewerOriginal.href = viewerImage.src;
-  viewer.querySelector('#lightbox-count').textContent = (viewerIndex + 1) + ' / ' + length;
   viewer.querySelector('.viewer-position').textContent = viewerCaption.textContent + ' · ' + (viewerIndex + 1) + ' of ' + length;
   viewer.scrollTop = 0;
 }
@@ -246,7 +208,7 @@ function openViewer(mode, index, trigger) {
   const item = project ? 'project' : 'photograph';
   const origin = trigger.getBoundingClientRect();
   viewer.dataset.mode = mode;
-  viewer.querySelector('.viewer-context').textContent = project ? 'Selected work' : 'Photo journal';
+  viewer.querySelector('.viewer-context').textContent = project ? 'Project' : 'Photograph';
   viewer.querySelector('.viewer-project-info').hidden = !project;
   viewer.querySelector('.viewer-category').hidden = !project;
   viewer.querySelector('.previous-photo').setAttribute('aria-label', 'Previous ' + item);
